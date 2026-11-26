@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les créations — PIMP IT</title>
+<meta name="description" content="Les créations PIMP IT : t-shirts, sweats, casquettes et tote bags personnalisés au flex, prêts à commander.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/pimp.css">
+<link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand">PIMP&nbsp;IT</a>
+    <nav class="nav-links">
+      <a href="shop.html" class="active">Shop</a>
+      <a href="index.html#customize">Customize</a>
+      <a href="index.html#project">Your project</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="cart" id="cartBtn">Panier <b data-cart-count>0</b></button>
+      <button class="burger" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <header class="shop-head">
+    <div class="wrap">
+      <span class="label">Le catalogue</span>
+      <div class="shop-title-row">
+        <h1>Les créations</h1>
+        <p class="shop-intro">
+          Chaque pièce est découpée au plotter et pressée à la main, à la commande.
+          Tu peux acheter telle quelle — ou repartir d’un design pour le mettre sur un autre support.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <div class="filters" id="filters">
+    <div class="wrap filters-in">
+      <div class="chips" id="supportChips">
+        <button class="chip on" data-support="all">Tout</button>
+        <button class="chip" data-support="tee">T-shirts</button>
+        <button class="chip" data-support="hoodie">Sweats</button>
+        <button class="chip" data-support="cap">Casquettes</button>
+        <button class="chip" data-support="tote">Tote bags</button>
+      </div>
+      <span class="count" id="count">12 pièces</span>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="grid shop-grid" id="shopGrid"></div>
+    <p class="empty" id="empty" hidden>Aucune pièce dans cette catégorie pour l’instant.</p>
+  </section>
+
+  <section class="wrap soon">
+    <div class="section-head">
+      <div>
+        <span class="label">Pistes en cours</span>
+        <h2>Ce qui arrive</h2>
+      </div>
+      <p>Des idées qu’on est en train de mettre au point. Elles te donnent un aperçu de la suite.</p>
+    </div>
+    <div class="soon-grid" id="soonGrid"></div>
+  </section>
+
+  <section class="wrap idea">
+    <div class="idea-grid">
+      <div class="idea-card">
+        <span class="label">À partir d’un design</span>
+        <h3>Ce motif, mais sur ton support</h3>
+        <p>Un design te plaît mais tu le veux sur un sweat, une casquette ou un tote ? Ouvre le configurateur, le motif est déjà chargé.</p>
+        <a class="btn ghost" href="index.html#customize">Ouvrir le configurateur</a>
+      </div>
+      <div class="idea-card dark">
+        <span class="label">Une idée de design</span>
+        <h3>Tu as un motif en tête ?</h3>
+        <p>Décris-le, envoie une photo ou un dessin. Si on le produit, tu es la première à le porter.</p>
+        <a class="btn light" href="index.html#project">Proposer une idée</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <div class="brand">PIMP&nbsp;IT</div>
+        <small>Personnalisation textile &amp; objets — atelier en France.</small>
+      </div>
+      <div class="foot-links">
+        <a href="shop.html">Shop</a><a href="index.html#customize">Configurateur</a>
+        <a href="index.html#project">Devis</a><a href="#">Instagram</a>
+        <a href="#">Livraison</a><a href="#">CGV</a>
+      </div>
+    </div>
+    <small>Maquette V1 — produits, tarifs et mentions légales à remplir.</small>
+  </div>
+</footer>
+
+<!-- ================= FICHE PRODUIT ================= -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-card" role="dialog" aria-modal="true">
+    <button class="sheet-x" data-close aria-label="Fermer">✕</button>
+    <div class="sheet-visual">
+      <div id="sheetGarment"></div>
+      <span class="sheet-ref" id="sheetRef"></span>
+    </div>
+    <div class="sheet-info">
+      <span class="label" id="sheetSupport">T-shirt</span>
+      <h2 id="sheetName"></h2>
+      <div class="sheet-price" id="sheetPrice"></div>
+      <p class="sheet-desc" id="sheetDesc"></p>
+
+      <div class="sheet-block">
+        <div class="block-head"><b>Couleur</b><span id="sheetColorName"></span></div>
+        <div class="swatches" id="sheetColors"></div>
+      </div>
+      <div class="sheet-block">
+        <div class="block-head"><b>Taille</b><span id="sheetSizeName"></span></div>
+        <div class="sizes-row" id="sheetSizes"></div>
+      </div>
+
+      <button class="btn" id="sheetAdd">Ajouter au panier</button>
+      <a class="btn ghost" id="sheetCustom" style="margin-top:8px">Personnaliser ce design</a>
+      <p class="fine">Découpé et pressé à la commande. Expédition sous 5 à 7 jours ouvrés.
+        L’aperçu est indicatif : le rendu final dépend du support choisi.</p>
+    </div>
+  </div>
+</div>
+
+<nav class="mobmenu" id="mobmenu">
+  <a href="shop.html">Shop</a>
+  <a href="index.html#customize">Customize</a>
+  <a href="index.html#project">Your project</a>
+  <a href="index.html#contact">Contact</a>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/garments.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>

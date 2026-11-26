@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIMP IT — Personnalisation textile & objets</title>
+<meta name="description" content="PIMP IT — créations personnalisées et configurateur en ligne : choisis ton support, place ton visuel, on le produit.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/pimp.css">
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#" class="brand">PIMP&nbsp;IT</a>
+    <nav class="nav-links">
+      <a href="shop.html">Shop</a>
+      <a href="#customize">Customize</a>
+      <a href="#project">Your project</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="cart" id="cartBtn">Panier <b data-cart-count>0</b></button>
+      <button class="burger" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="label">Flex découpé · Presse à chaud · Pièce unique</span>
+      <h1 class="hero-title">PIMP&nbsp;IT</h1>
+      <p class="hero-sub">Tes vêtements, ta signature. Choisis une création déjà prête, ou compose la tienne directement sur le site.</p>
+      <div class="hero-cta">
+        <a href="#customize" class="btn">Créer ma pièce</a>
+        <a href="shop.html" class="btn ghost">Voir le shop</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="garment" data-garment="tee" data-color="#111112" data-print="flame" data-print-color="#EDEEF0"></div>
+      <div class="hero-tag">Édition 01 <i>/</i> Chrome &amp; flammes</div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="band-in">
+      <span>Découpe au plotter</span><i></i><span>Flex thermocollant</span><i></i><span>Petites séries</span><i></i>
+      <span>Ton support ou le nôtre</span><i></i><span>Devis grandes quantités</span><i></i>
+      <span>Découpe au plotter</span><i></i><span>Flex thermocollant</span><i></i><span>Petites séries</span><i></i>
+      <span>Ton support ou le nôtre</span><i></i><span>Devis grandes quantités</span><i></i>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEUX ENTRÉES ================= -->
+<section class="gates">
+  <div class="wrap">
+    <div class="gates-grid">
+      <a href="shop.html" class="gate">
+        <span class="num">01 — ACHETER</span>
+        <h3>Les créations<br>PIMP IT</h3>
+        <p>Des pièces déjà dessinées, découpées et pressées à la main. Prêtes à partir, en quantité limitée.</p>
+        <span class="go">Entrer dans le shop
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+      <a href="#customize" class="gate">
+        <span class="num">02 — PERSONNALISER</span>
+        <h3>Fais-le<br>toi-même</h3>
+        <p>Importe ton visuel, place-le, choisis la couleur du flex. Tu vois le résultat avant de commander.</p>
+        <span class="go">Ouvrir le configurateur
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHOP ================= -->
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="label">Le shop</span>
+        <h2>Sélection du moment</h2>
+      </div>
+      <p>Huit pièces pour démarrer. Le catalogue est prévu pour grandir sans refaire le site.</p>
+    </div>
+
+    <div class="chips">
+      <button class="chip on" data-filter="all">Tout</button>
+      <button class="chip" data-filter="textile">Textile</button>
+      <button class="chip" data-filter="accessoire">Accessoires</button>
+    </div>
+
+    <div class="grid" id="shopGrid"></div>
+    <div class="more-row">
+      <a class="btn ghost" href="shop.html">Voir toutes les créations</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONFIGURATEUR ================= -->
+<section class="custom" id="customize">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="label">Le configurateur</span>
+        <h2>Compose ta pièce</h2>
+      </div>
+      <p>Un aperçu, pas une promesse : on vérifie chaque fichier avant la production.</p>
+    </div>
+
+    <div class="custom-shell">
+      <!-- scène -->
+      <div class="stage-wrap" id="stageWrap">
+        <div class="stage" id="stage">
+          <div id="garmentHost"></div>
+          <div class="print-zone" id="printZone"></div>
+          <div class="art empty" id="art">
+            <div class="box"></div>
+            <img id="artImg" alt="">
+            <div class="grip" id="grip"></div>
+          </div>
+        </div>
+        <div class="stage-hint" id="hint">Glisse le visuel · poignée pour redimensionner</div>
+      </div>
+
+      <!-- réglages -->
+      <div class="side">
+        <div class="side-top">
+          <span class="label">Configurateur</span>
+          <div class="faces">
+            <button class="face on" data-face="front">Avant</button>
+            <button class="face" data-face="back">Dos</button>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-head"><b>01 — Support</b><span id="supportName">T-shirt</span></div>
+          <div class="supports" id="supports">
+            <button class="support on" data-support="tee"><span>T-shirt</span></button>
+            <button class="support" data-support="hoodie"><span>Sweat</span></button>
+            <button class="support" data-support="cap"><span>Casquette</span></button>
+            <button class="support" data-support="tote"><span>Tote bag</span></button>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-head"><b>02 — Couleur du support</b><span id="garmentColorName">Noir</span></div>
+          <div class="swatches" id="garmentColors"></div>
+        </div>
+
+        <div class="block">
+          <div class="block-head"><b>03 — Taille</b><span id="sizeName">M</span></div>
+          <div class="sizes-row" id="sizes"></div>
+        </div>
+
+        <div class="block">
+          <div class="block-head"><b>04 — Visuel</b><span id="visuelName">Aucun</span></div>
+          <div class="visuels">
+            <div class="presets" id="presets"></div>
+            <button class="upload" id="uploadBtn">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
+              Importer mon visuel
+            </button>
+            <input type="file" id="fileInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+          </div>
+          <p class="note" id="fileNote">PNG, JPG ou SVG — 5 Mo max. Le flex ne rend que les aplats&nbsp;: pas de photo, pas de dégradé.</p>
+        </div>
+
+        <div class="block">
+          <div class="block-head"><b>05 — Couleur du flex</b><span id="flexColorName">Blanc</span></div>
+          <div class="swatches" id="flexColors"></div>
+        </div>
+
+        <div class="block">
+          <div class="block-head"><b>06 — Placement</b><span id="sizeLabel">22 cm</span></div>
+          <div class="slider-row">
+            <input type="range" id="scaleRange" min="10" max="100" value="46">
+            <span class="mono" id="scalePct" style="font-size:10.5px;color:var(--muted)">46</span>
+          </div>
+          <div class="tools">
+            <button class="tool" id="rotateLeft">↺ 15°</button>
+            <button class="tool" id="rotateRight">↻ 15°</button>
+            <button class="tool" id="centerArt">Centrer</button>
+            <button class="tool" id="removeArt">Retirer</button>
+          </div>
+        </div>
+
+        <div class="buy">
+          <div class="buy-row">
+            <div class="p"><span id="price">29</span> €<small>Personnalisation incluse</small></div>
+            <span class="label" id="refLine">PIMP-TEE-01</span>
+          </div>
+          <button class="btn" id="addToCart">Ajouter au panier</button>
+          <button class="tool" id="exportBtn" style="width:100%;margin-top:8px">Fiche technique (JSON)</button>
+          <p class="fine">Aperçu indicatif. Position, taille et couleur sont enregistrées avec la commande ; la production repart de ton fichier.</p>
+          <pre class="spec" id="spec"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJET / DEVIS ================= -->
+<section class="project" id="project">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="label">Your project</span>
+        <h2>Ton support, ton projet</h2>
+      </div>
+      <p>Un vêtement à toi, un objet, ou une série pour un événement : tout passe par une validation avant commande.</p>
+    </div>
+
+    <div class="proj-grid">
+      <div class="panel">
+        <span class="label">Particulier</span>
+        <h3>Faire personnaliser mon support</h3>
+        <p>Décris ton projet et joins des photos. On te répond sous 48 h avec la faisabilité et le prix.</p>
+        <form onsubmit="event.preventDefault();toast('Demande envoyée — réponse sous 48 h')">
+          <div class="field"><label>Support à personnaliser</label><input placeholder="Ex. veste en jean, casquette, trousse…"></div>
+          <div class="field"><label>Ce que tu veux écrire ou coller</label><textarea placeholder="Texte, style, emplacement dans le dos…"></textarea></div>
+          <div class="row2">
+            <div class="field"><label>E-mail</label><input type="email" placeholder="toi@mail.com"></div>
+            <div class="field"><label>Téléphone</label><input placeholder="06 …"></div>
+          </div>
+          <button class="btn" type="submit">Envoyer ma demande</button>
+        </form>
+      </div>
+
+      <div class="panel dark">
+        <span class="label">Pro · Asso · Événement</span>
+        <h3>Demander un devis</h3>
+        <p>À partir de 10 pièces. Délais, quantités, budget : dis-nous tout, on revient avec un prix ferme.</p>
+        <form onsubmit="event.preventDefault();toast('Devis demandé — réponse sous 48 h')">
+          <div class="row2">
+            <div class="field"><label>Produit</label>
+              <select><option>T-shirt</option><option>Sweat / hoodie</option><option>Casquette</option><option>Tote bag</option><option>Tablier</option><option>Autre</option></select>
+            </div>
+            <div class="field"><label>Quantité</label><input placeholder="Ex. 40"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label>Personnalisation</label>
+              <select><option>1 couleur</option><option>2 couleurs</option><option>Plusieurs zones</option><option>À définir</option></select>
+            </div>
+            <div class="field"><label>Date souhaitée</label><input type="date"></div>
+          </div>
+          <div class="field"><label>Contexte / précisions</label><textarea placeholder="Événement, logo, tailles, budget…"></textarea></div>
+          <button class="btn" type="submit" style="background:#fff;color:#0B0B0C;border-color:#fff">Demander un devis</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <div class="brand">PIMP&nbsp;IT</div>
+        <small>Personnalisation textile &amp; objets — atelier en France.</small>
+      </div>
+      <div class="foot-links">
+        <a href="#shop">Shop</a><a href="#customize">Configurateur</a><a href="#project">Devis</a>
+        <a href="#">Instagram</a><a href="#">Livraison</a><a href="#">CGV</a>
+      </div>
+    </div>
+    <small>Maquette V1 — les fiches produits, les tarifs et les mentions légales restent à remplir.</small>
+  </div>
+</footer>
+
+<nav class="mobmenu" id="mobmenu">
+  <a href="shop.html">Shop</a>
+  <a href="#customize">Customize</a>
+  <a href="#project">Your project</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/garments.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/pimp.js"></script>
+</body>
+</html>
