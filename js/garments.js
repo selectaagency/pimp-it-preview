@@ -115,7 +115,7 @@ function mountStaticGarments(root = document) {
 
     if (!print) { el.innerHTML = svg; return; }
 
-    const wPct = (z.w / VB.w) * 100 * 0.8;
+    const wPct = (z.w / VB.w) * 100 * 0.62;
     const left = (z.x + z.w / 2) / VB.w * 100;
     const top = (z.y + z.h / 2) / VB.h * 100;
 
